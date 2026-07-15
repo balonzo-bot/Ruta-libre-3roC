@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruta Libre | Pasión por las Motos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- ESTILOS GENERALES Y VARIABLES --- */
+        :root {
+            --color-primario: #ff5722; /* Naranja deportivo */
+            --color-oscuro: #121212; /* Fondo principal */
+            --color-secundario: #1a1a1a; /* Fondo de tarjetas/secciones */
+            --color-texto: #eeeeee;
+            --color-gris-claro: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--color-oscuro);
+            color: var(--color-texto);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        /* --- ENCABEZADO (HEADER) --- */
+        header {
+            background-color: rgba(18, 18, 18, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--color-primario);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--color-primario);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-menu a {
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-primario);
+        }
+
+        /* --- SECCIÓN HERO (PORTADA) --- */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), 
+                        url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        #hero h1 span {
+            color: var(--color-primario);
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            color: var(--color-gris-claro);
+        }
+
+        .btn {
+            background-color: var(--color-primario);
+            color: #fff;
+            padding: 12px 30px;
+            font-weight: 700;
+            border-radius: 5px;
+            text-transform: uppercase;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #e64a19;
+            transform: translateY(-3px);
+        }
+
+        /* --- SECCIÓN CATEGORÍAS (TARJETAS) --- */
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px 60px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--color-primario);
+            margin: 10px auto 0;
+        }
+
+        .grid-categorias {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--color-secundario);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            color: var(--color-primario);
+        }
+
+        .card-content p {
+            color: var(--color-gris-claro);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        /* --- SECCIÓN HISTORIA / CONSEJOS (CONTENIDO) --- */
+        #sobre-nosotros {
+            background-color: var(--color-secundario);
+        }
+
+        .about-flex {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .about-flex {
+                flex-direction: row;
+            }
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--color-gris-claro);
+        }
+
+        .about-image {
+            flex: 1;
+            width: 100%;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 8px;
+            border-left: 5px solid var(--color-primario);
+        }
+
+        /* --- FORMULARIO DE CONTACTO --- */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--color-secundario);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--color-oscuro);
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: var(--color-texto);
+            font-family: inherit;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-primario);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--color-primario);
+            color: white;
+            border: none;
+            padding: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #e64a19;
+        }
+
+        /* --- PIE DE PÁGINA (FOOTER) --- */
+        footer {
+            background-color: #0b0b0b;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid #222;
+        }
+
+        footer p {
+            color: var(--color-gris-claro);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .social-links a {
+            margin: 0 10px;
+            font-weight: 700;
+            color: var(--color-primario);
+        }
+
+        .social-links a:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">Mundo<span>Moto</span></div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#hero">Inicio</a></li>
+                    <li><a href="#categorias">Modelos</a></li>
+                    <li><a href="#sobre-nosotros">Sobre Nosotros</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <h1>Siente la <span>Libertad</span></h1>
+        <p>Explora el asfalto, domina la carretera y encuentra la máquina perfecta para tu próxima aventura.</p>
+        <a href="#categorias" class="btn">Explorar Catálogo</a>
+    </section>
+
+    <section id="categorias">
+        <div class="section-container">
+            <h2 class="section-title">Nuestras Categorías</h2>
+            <div class="grid-categorias">
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80" alt="Moto Deportiva">
+                    <div class="card-content">
+                        <h3>Deportivas</h3>
+                        <p>Diseñadas para la máxima velocidad y rendimiento en pista. Agilidad y aerodinámica en su máxima expresión.</p>
+                        <a href="#" class="btn" style="padding: 8px 20px; font-size: 0.85rem;">Ver Modelos</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&w=600&q=80" alt="Moto Custom">
+                    <div class="card-content">
+                        <h3>Cruiser / Custom</h3>
+                        <p>Estilo clásico, potencia y confort para viajes largos. Perfectas para devorar kilómetros con pura personalidad.</p>
+                        <a href="#" class="btn" style="padding: 8px 20px; font-size: 0.85rem;">Ver Modelos</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1508847154043-be12a62861c1?auto=format&fit=crop&w=600&q=80" alt="Moto Adventure">
+                    <div class="card-content">
+                        <h3>Adventure / Trail</h3>
+                        <p>Sin límites de terreno. Domina tanto la carretera como los senderos de tierra más exigentes y desafiantes.</p>
+                        <a href="#" class="btn" style="padding: 8px 20px; font-size: 0.85rem;">Ver Modelos</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre-nosotros">
+        <div class="section-container">
+            <h2 class="section-title">Comunidad Motera</h2>
+            <div class="about-flex">
+                <div class="about-text">
+                    <p>En <strong>MundoMoto</strong>, no solo vendemos máquinas de dos ruedas, compartimos un estilo de vida. Llevamos más de una década conectando a entusiastas de la velocidad y los viajes con las mejores marcas del mercado.</p>
+                    <p>Nuestro equipo está formado por mecánicos expertos, pilotos activos y aventureros apasionados que te guiarán en cada paso para elegir el equipamiento y la moto que mejor se adapte a tu personalidad y necesidades.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1515777315835-281b94c9589f?auto=format&fit=crop&w=800&q=80" alt="Grupo de moteros en carretera">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <div class="section-container">
+            <h2 class="section-title">Ponte en Contacto</h2>
+            <div class="contact-form">
+                <form action="#" method="POST" onsubmit="event.preventDefault(); alert('¡Gracias por escribirnos! Te contactaremos pronto.');">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo</label>
+                        <input type="text" id="nombre" placeholder="Ingresa tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico</label>
+                        <input type="email" id="email" placeholder="tu@correo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">¿En qué moto estás interesado?</label>
+                        <textarea id="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 MundoMoto. Todos los derechos reservados.</p>
+        <div class="social-links">
+            <a href="#">Facebook</a> | 
+            <a href="#">Instagram</a> | 
+            <a href="#">YouTube</a>
+        </div>
+    </footer>
+
+</body>
+</html>
